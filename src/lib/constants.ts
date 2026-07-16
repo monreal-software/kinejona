@@ -16,21 +16,20 @@ export const SITE_CONFIG = {
   shortName: "Jonathan Molina",
   role: "Kinesiólogo Deportivo",
   location: "Rancagua, Región de O'Higgins, Chile",
-  address: "Sector Cinemark, Rancagua",
-  phone: "+56912345678",
+  address: "Sector San Joaquín, Rancagua",
+  phone: "+56984429171",
   email: "contacto@jonathanmolinakinesiologo.cl",
-  whatsapp: "56912345678",
+  whatsapp: "56984429171",
   youtube: "https://www.youtube.com/@jonathanmolinakinesiologo",
   instagram: "https://www.instagram.com/jonathanmolinakinesiologo",
-  linkedin: "https://www.linkedin.com/in/jonathanmolinakinesiologo",
   tagline: "Recupera tu movimiento. Recupera tu calidad de vida.",
   description:
     "Kinesiólogo Deportivo en Rancagua. Atención personalizada 100%, disponibilidad total. Consulta en box o a domicilio. Horarios flexibles.",
   schedule: "Lunes a Sábado — Horarios flexibles",
   mapEmbed:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3344.123456789!2d-70.73!3d-34.17!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDEwJzEyLjAiUyA3MMKwNDMnNDguMCJX!5e0!3m2!1ses!2scl!4v1234567890",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3344.123456789!2d-70.7406!3d-34.1701!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sR7CV%2BGR+Rancagua!5e0!3m2!1ses!2scl",
   mapsLink:
-    "https://www.google.com/maps/search/Sector+Cinemark+Rancagua",
+    "https://maps.app.goo.gl/c2qX4MuGZGU97jz39",
 };
 
 export const NAV_LINKS = [
@@ -153,35 +152,45 @@ export interface Testimonial {
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: "Carolina Muñoz",
-    avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
+    name: "Franco Monreal",
+    avatar: "",
     comment:
-      "Después de meses con dolor lumbar, Jonathan me ayudó a recuperarme completamente. Su trato es excelente y muy profesional. Lo recomiendo totalmente.",
+      "Increíble profesionalismo, atención personalizada y un trato excepcional. Desde la primera sesión, se nota el conocimiento y la dedicación. Explica todo con claridad y adapta los tratamientos para lograr la mejor recuperación.",
     rating: 5,
   },
   {
-    name: "Roberto Fernández",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+    name: "Víctor Ferrada",
+    avatar: "",
     comment:
-      "Tuve una lesión deportiva y gracias a su tratamiento pude volver a jugar en menos tiempo del que esperaba. Muy buen profesional y cercano.",
+      "Buenísima experiencia junto a Jonathan. Muy profesional y claro en contestar todo tipo de dudas. 1000% recomendado. Es literal 1 hora de sesión en donde te acompaña en todo momento en la recuperación.",
     rating: 5,
   },
   {
-    name: "María José Soto",
-    avatar:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+    name: "Gonzalo Corvalán",
+    avatar: "",
     comment:
-      "Lo que más valoro es la atención personalizada. Te sientes escuchado y cuidado en todo momento. La diferencia con otros kinesiólogos es notable.",
+      "Llegué a él por recomendación. Sufrí una rotura total del tendón de Aquiles y él fue el kinesiólogo que me trató durante todo mi periodo de recuperación post operación. Excelente profesional, muy comprometido.",
     rating: 5,
   },
   {
-    name: "Andrés Contreras",
-    avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+    name: "Constanza Suazo",
+    avatar: "",
     comment:
-      "Me operé de rodilla y Jonathan me diseñó un plan de recuperación perfecto. Hoy estoy mejor que antes de la cirugía. ¡Gracias!",
+      "La atención fue excelente, muy profesional y dedicada. Me sentí escuchada y bien acompañada durante todo el proceso. Recomiendo totalmente su trabajo, se nota que sabe lo que hace y se preocupa por sus pacientes.",
+    rating: 5,
+  },
+  {
+    name: "Ricardo Acevedo",
+    avatar: "",
+    comment:
+      "Muy buen profesional, desde la primera sesión se empezó a notar el cambio en mi tobillo. Es literalmente una hora de atención personalizada, no como en otros lugares.",
+    rating: 5,
+  },
+  {
+    name: "Mónica Romero",
+    avatar: "",
+    comment:
+      "Excelente la atención a mi papá; metódico, con mucha paciencia, y puntual en sus visitas al domicilio. Recomendable 100%.",
     rating: 5,
   },
 ];
@@ -189,7 +198,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const STATS = [
   { value: 500, suffix: "+", label: "Pacientes atendidos" },
   { value: 10, suffix: "+", label: "Años de experiencia" },
-  { value: 98, suffix: "%", label: "Satisfacción" },
+  { value: 5, suffix: "★", label: "Satisfacción" },
   { value: 24, suffix: "h", label: "Respuesta WhatsApp" },
 ] as const;
 
@@ -212,7 +221,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "¿Atiendes a domicilio en Rancagua?",
     answer:
-      "Sí, ofrezco atención tanto en mi box en el sector Cinemark como a domicilio en Rancagua y alrededores. Los horarios son flexibles para adaptarme a tu agenda.",
+      "Sí, ofrezco atención tanto en mi box en el sector San Joaquín como a domicilio en Rancagua y alrededores. Los horarios son flexibles para adaptarme a tu agenda.",
   },
   {
     question: "¿Necesito orden médica para asistir?",

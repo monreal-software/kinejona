@@ -16,11 +16,22 @@ export default function Stats() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {STATS.map((stat, index) => (
             <ScrollReveal key={stat.label} delay={index * 0.15}>
-              <AnimatedCounter
-                value={stat.value}
-                suffix={stat.suffix}
-                label={stat.label}
-              />
+              {stat.suffix === "★" ? (
+                <div className="text-center">
+                  <div className="text-4xl md:text-5xl font-bold text-accent">
+                    {"★★★★★"}
+                  </div>
+                  <div className="mt-2 text-sm md:text-base text-text-light font-medium">
+                    {stat.label}
+                  </div>
+                </div>
+              ) : (
+                <AnimatedCounter
+                  value={stat.value}
+                  suffix={stat.suffix}
+                  label={stat.label}
+                />
+              )}
             </ScrollReveal>
           ))}
         </div>

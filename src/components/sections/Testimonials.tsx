@@ -26,7 +26,7 @@ export default function Testimonials() {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(next, 6000);
+    const timer = setInterval(next, 8000);
     return () => clearInterval(timer);
   }, [next]);
 
@@ -90,14 +90,24 @@ export default function Testimonials() {
                 transition={{ duration: 0.4, ease: "easeInOut" }}
                 className="flex flex-col items-center text-center"
               >
-                <Image
-                  src={testimonial.avatar}
-                  alt={`Foto de perfil de ${testimonial.name}`}
-                  width={64}
-                  height={64}
-                  sizes="64px"
-                  className="w-16 h-16 rounded-full object-cover border-2 border-accent/20 mb-4"
-                />
+                {testimonial.avatar ? (
+                  <Image
+                    src={testimonial.avatar}
+                    alt={`Foto de perfil de ${testimonial.name}`}
+                    width={64}
+                    height={64}
+                    sizes="64px"
+                    className="w-16 h-16 rounded-full object-cover border-2 border-accent/20 mb-4"
+                  />
+                ) : (
+                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-xl mb-4">
+                    {testimonial.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .slice(0, 2)}
+                  </div>
+                )}
                 <StarRating rating={testimonial.rating} className="mb-4" />
                 <p className="text-text leading-relaxed text-base md:text-lg italic max-w-xl">
                   &ldquo;{testimonial.comment}&rdquo;
@@ -127,6 +137,18 @@ export default function Testimonials() {
                 aria-label={`Ir al testimonio ${index + 1}`}
               />
             ))}
+          </div>
+
+          {/* Google reviews link */}
+          <div className="text-center mt-6">
+            <a
+              href="https://www.google.com/search?q=Kinesiologo+Jonathan+Molina+Opiniones"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-dark transition-colors"
+            >
+              Ver todas las reseñas en Google →
+            </a>
           </div>
         </div>
       </div>

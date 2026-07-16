@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Phone, MessageCircle, ChevronDown } from "lucide-react";
+import { Phone, ChevronDown } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 
@@ -84,25 +84,13 @@ export default function Hero() {
                 onClick={() =>
                   window.open(
                     `https://wa.me/${SITE_CONFIG.whatsapp}`,
-                    "_blank"
+                    "_blank",
+                    "noopener,noreferrer"
                   )
                 }
               >
                 <Phone size={20} />
                 Agendar Hora
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() =>
-                  window.open(
-                    `https://wa.me/${SITE_CONFIG.whatsapp}?text=Hola%20Jonathan%2C%20me%20gustaría%20agendar%20una%20hora`,
-                    "_blank"
-                  )
-                }
-              >
-                <MessageCircle size={20} />
-                WhatsApp
               </Button>
             </motion.div>
           </div>
@@ -132,7 +120,7 @@ export default function Hero() {
                       Atención personalizada 100%
                     </p>
                     <p className="text-white/70 text-sm">
-                      Sector Cinemark, Rancagua
+                      Sector San Joaquín, Rancagua
                     </p>
                   </div>
                 </div>

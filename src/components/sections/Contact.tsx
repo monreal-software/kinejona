@@ -3,14 +3,13 @@
 import { useState } from "react";
 import {
   Phone,
-  Mail,
   MessageCircle,
   MapPin,
   Send,
+  Loader2,
 } from "lucide-react";
 import {
   InstagramIcon,
-  LinkedinIcon,
   YoutubeIcon,
 } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -18,13 +17,42 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Button from "@/components/ui/Button";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xjgngeda";
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    setSending(true);
+    setError(null);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: JSON.stringify({
+          nombre: formData.get("name"),
+          telefono: formData.get("phone"),
+          motivo: formData.get("reason"),
+        }),
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) throw new Error("Error al enviar");
+
+      setSubmitted(true);
+      form.reset();
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      setError("Hubo un error al enviar. Intenta nuevamente o contáctame por WhatsApp.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -37,37 +65,21 @@ export default function Contact() {
           />
         </ScrollReveal>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-[2fr_3fr] gap-8 items-start">
           {/* Contact Info */}
           <ScrollReveal direction="left">
             <div className="space-y-6">
               {/* Contact cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a
-                  href={`tel:${SITE_CONFIG.phone}`}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white border border-muted-dark/50 hover:border-accent/30 hover:shadow-lg transition-all group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-colors">
-                    <Phone size={18} className="text-accent group-hover:text-white" />
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 p-4 rounded-xl bg-white border border-muted-dark/50">
+                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                    <Phone size={18} className="text-accent" />
                   </div>
                   <div>
                     <p className="text-xs text-text-light">Teléfono</p>
                     <p className="text-sm font-semibold text-primary">{SITE_CONFIG.phone}</p>
                   </div>
-                </a>
-
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white border border-muted-dark/50 hover:border-accent/30 hover:shadow-lg transition-all group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-colors">
-                    <Mail size={18} className="text-secondary group-hover:text-white" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-text-light">Email</p>
-                    <p className="text-sm font-semibold text-primary truncate">{SITE_CONFIG.email}</p>
-                  </div>
-                </a>
+                </div>
 
                 <a
                   href={`https://wa.me/${SITE_CONFIG.whatsapp}`}
@@ -117,15 +129,6 @@ export default function Contact() {
                   >
                     <InstagramIcon size={18} />
                   </a>
-                  <a
-                    href={SITE_CONFIG.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-white border border-muted-dark/50 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all"
-                    aria-label="LinkedIn"
-                  >
-                    <LinkedinIcon size={18} />
-                  </a>
                 </div>
               </div>
             </div>
@@ -137,6 +140,8 @@ export default function Contact() {
               onSubmit={handleSubmit}
               className="bg-white rounded-2xl p-6 md:p-8 border border-muted-dark/50 shadow-lg space-y-5"
             >
+              <input type="hidden" name="_subject" value="Nueva consulta desde la web" />
+
               <h3 className="text-lg font-bold text-primary">
                 Envíame tu consulta
               </h3>
@@ -197,9 +202,14 @@ export default function Contact() {
                 variant="accent"
                 size="lg"
                 className="w-full"
-                disabled={submitted}
+                disabled={submitted || sending}
               >
-                {submitted ? (
+                {sending ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Enviando...
+                  </>
+                ) : submitted ? (
                   "¡Mensaje enviado!"
                 ) : (
                   <>
@@ -209,9 +219,11 @@ export default function Contact() {
                 )}
               </Button>
 
-              <p className="text-xs text-text-light text-center">
-                Esta es una demo visual. El formulario no envía datos en esta versión.
-              </p>
+              {error && (
+                <p className="text-sm text-red-500 text-center">
+                  {error}
+                </p>
+              )}
             </form>
           </ScrollReveal>
         </div>

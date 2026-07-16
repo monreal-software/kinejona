@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "rehabilitación postquirúrgica Rancagua",
     "dolor cervical Rancagua",
     "ejercicio terapéutico Rancagua",
-    "kinesiólogo cerca de Cinemark Rancagua",
+    "kinesiólogo cerca de San Joaquín Rancagua",
     "kinesiología Región de O'Higgins",
   ],
   authors: [{ name: SITE_CONFIG.name }],
@@ -92,8 +92,8 @@ export default function RootLayout({
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: -34.17,
-      longitude: -70.73,
+      latitude: -34.1701,
+      longitude: -70.7406,
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -144,7 +144,6 @@ export default function RootLayout({
     sameAs: [
       SITE_CONFIG.youtube,
       SITE_CONFIG.instagram,
-      SITE_CONFIG.linkedin,
     ],
     image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&h=750&fit=crop&crop=center",
     aggregateRating: {

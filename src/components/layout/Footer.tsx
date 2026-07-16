@@ -3,12 +3,10 @@
 import {
   MapPin,
   Phone,
-  Mail,
   Heart,
 } from "lucide-react";
 import {
   InstagramIcon,
-  LinkedinIcon,
   YoutubeIcon,
 } from "@/components/ui/SocialIcons";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
@@ -66,21 +64,9 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={16} className="text-accent shrink-0" />
-                <a
-                  href={`tel:${SITE_CONFIG.phone}`}
-                  className="text-sm text-white/70 hover:text-accent transition-colors"
-                >
+                <span className="text-sm text-white/70">
                   {SITE_CONFIG.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail size={16} className="text-accent shrink-0" />
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="text-sm text-white/70 hover:text-accent transition-colors"
-                >
-                  {SITE_CONFIG.email}
-                </a>
+                </span>
               </li>
             </ul>
           </div>
@@ -107,15 +93,6 @@ export default function Footer() {
               >
                 <InstagramIcon size={18} />
               </a>
-              <a
-                href={SITE_CONFIG.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-blue-600 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon size={18} />
-              </a>
             </div>
             <p className="mt-4 text-xs text-white/50">
               {SITE_CONFIG.schedule}
@@ -133,7 +110,7 @@ export default function Footer() {
           </p>
           <p className="text-xs text-white/50 flex items-center gap-1">
             Hecho con <Heart size={12} className="text-red-400 fill-red-400" />{" "}
-            para la salud
+            para la salud kinesiológica de la región de O&apos;higgins.
           </p>
         </div>
       </div>

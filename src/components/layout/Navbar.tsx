@@ -39,10 +39,10 @@ export default function Navbar() {
               JM
             </div>
             <div className="hidden sm:block">
-              <p className="text-sm font-bold text-primary leading-tight">
+              <p className={`text-sm font-bold leading-tight ${scrolled ? "text-primary" : "text-white"}`}>
                 Jonathan Molina
               </p>
-              <p className="text-[11px] text-accent font-medium">
+              <p className={`text-[11px] font-medium ${scrolled ? "text-accent" : "text-white/80"}`}>
                 Kinesiólogo Deportivo
               </p>
             </div>
@@ -54,7 +54,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium text-text-light hover:text-accent transition-colors rounded-lg hover:bg-accent/5"
+                className={`px-3 py-2 text-sm font-medium transition-colors rounded-lg ${scrolled ? "text-text-light hover:text-accent hover:bg-accent/5" : "text-white/80 hover:text-white"}`}
               >
                 {link.label}
               </a>
@@ -70,7 +70,8 @@ export default function Navbar() {
               onClick={() =>
                 window.open(
                   `https://wa.me/${SITE_CONFIG.whatsapp}`,
-                  "_blank"
+                  "_blank",
+                  "noopener,noreferrer"
                 )
               }
             >
@@ -85,9 +86,9 @@ export default function Navbar() {
               aria-expanded={isOpen}
             >
               {isOpen ? (
-                <X size={24} className="text-primary" />
+                <X size={24} className={scrolled ? "text-primary" : "text-white"} />
               ) : (
-                <Menu size={24} className="text-primary" />
+                <Menu size={24} className={scrolled ? "text-primary" : "text-white"} />
               )}
             </button>
           </div>
@@ -123,7 +124,8 @@ export default function Navbar() {
                   onClick={() => {
                     window.open(
                       `https://wa.me/${SITE_CONFIG.whatsapp}`,
-                      "_blank"
+                      "_blank",
+                      "noopener,noreferrer"
                     );
                     setIsOpen(false);
                   }}

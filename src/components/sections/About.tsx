@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Award, BookOpen, Heart } from "lucide-react";
 import {
   InstagramIcon,
-  LinkedinIcon,
   YoutubeIcon,
 } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -44,7 +43,7 @@ export default function About() {
               <div className="mt-8 space-y-4 text-text-light leading-relaxed">
                 <p>
                   Hola, soy <strong className="text-text-dark">Jonathan Molina</strong>, kinesiólogo deportivo con
-                  sede en el sector Cinemark de Rancagua. Mi pasión es ayudar a las personas a recuperar su
+                  sede en el sector San Joaquín de Rancagua. Mi pasión es ayudar a las personas a recuperar su
                   movimiento, superar lesiones y volver a disfrutar de una vida activa.
                 </p>
                 <p>
@@ -88,15 +87,7 @@ export default function About() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => window.open(SITE_CONFIG.linkedin, "_blank")}
-                >
-                  <LinkedinIcon size={16} />
-                  LinkedIn
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.open(SITE_CONFIG.instagram, "_blank")}
+                  onClick={() => window.open(SITE_CONFIG.instagram, "_blank", "noopener,noreferrer")}
                 >
                   <InstagramIcon size={16} />
                   Instagram
@@ -104,7 +95,7 @@ export default function About() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => window.open(SITE_CONFIG.youtube, "_blank")}
+                  onClick={() => window.open(SITE_CONFIG.youtube, "_blank", "noopener,noreferrer")}
                 >
                   <YoutubeIcon size={16} />
                   YouTube

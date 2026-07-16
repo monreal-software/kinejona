@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KineJona
 
-## Getting Started
+Landing page para **Jonathan Molina Núñez**, kinesiólogo deportivo en Rancagua, Chile.
 
-First, run the development server:
+🌐 **Producción:** https://jonathanmolinakinesiologo.cl
+
+## Stack
+
+- **Next.js 16** (App Router) + **React 19**
+- **Tailwind CSS v4** (config CSS-first)
+- **Framer Motion** — animaciones de entrada, carousel, accordion
+- **TypeScript** estricto
+- **Lucide React** — íconos
+- **Formspree** — formulario de contacto
+
+## Inicio rápido
 
 ```bash
+# Instalar dependencias
+npm install
+
+# Desarrollo local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build de producción
+npm run build
+
+# Servir build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000 en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Crea un archivo `.env.local` en la raíz:
 
-## Learn More
+```env
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=tu_key
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=tu_service
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=tu_template
+```
 
-To learn more about Next.js, take a look at the following resources:
+> Las credenciales de EmailJS son legacy. El formulario usa Formspree.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura del proyecto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/              — Layout, page, metadata, SEO
+  components/
+    layout/         — Navbar, Footer
+    sections/       — Hero, Services, About, Testimonials, FAQ, Contact, etc.
+    ui/             — Button, Card, ScrollReveal, SectionHeader, etc.
+  lib/
+    constants.ts    — Todos los datos del sitio
+    utils.ts        — cn() helper
+```
 
-## Deploy on Vercel
+## Comandos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Comando | Descripción |
+|---------|-------------|
+| `npm run dev` | Desarrollo local |
+| `npm run build` | Build de producción |
+| `npm run lint` | ESLint |
+| `npm run test` | Vitest (watch) |
+| `npm run test:run` | Vitest (una vez) |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Proyecto desplegado en **Vercel**. Para desplegar:
+
+1. Conectar el repositorio a Vercel
+2. Configurar variables de entorno en el dashboard de Vercel
+3. Deploy automático en cada push a `main`
+
+## License
+
+MIT

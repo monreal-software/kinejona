@@ -13,7 +13,7 @@ export default function Location() {
         <ScrollReveal>
           <SectionHeader
             title="Ubicación"
-            subtitle="Encuéntrame en el sector Cinemark de Rancagua. Horarios flexibles para adaptarme a tu agenda."
+            subtitle="Encuéntrame en el sector San Joaquín de Rancagua. Horarios flexibles para adaptarme a tu agenda."
           />
         </ScrollReveal>
 
@@ -75,7 +75,7 @@ export default function Location() {
                 variant="accent"
                 size="lg"
                 className="w-full"
-                onClick={() => window.open(SITE_CONFIG.mapsLink, "_blank")}
+                onClick={() => window.open(SITE_CONFIG.mapsLink, "_blank", "noopener,noreferrer")}
               >
                 <Navigation size={20} />
                 Cómo Llegar
