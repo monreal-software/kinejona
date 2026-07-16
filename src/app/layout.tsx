@@ -31,11 +31,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: SITE_CONFIG.name }],
   creator: SITE_CONFIG.name,
-  metadataBase: new URL("https://jonathanmolinakinesiologo.cl"),
+  metadataBase: new URL("https://kinejonamolina.cl"),
   openGraph: {
     type: "website",
     locale: "es_CL",
-    url: "https://jonathanmolinakinesiologo.cl",
+    url: "https://kinejonamolina.cl",
     siteName: `${SITE_CONFIG.name} — Kinesiólogo en Rancagua`,
     title: `${SITE_CONFIG.name} — Kinesiólogo en Rancagua`,
     description: SITE_CONFIG.description,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://jonathanmolinakinesiologo.cl",
+    canonical: "https://kinejonamolina.cl",
   },
 };
 
@@ -80,7 +80,7 @@ export default function RootLayout({
     "@type": "MedicalBusiness",
     name: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
-    url: "https://jonathanmolinakinesiologo.cl",
+    url: "https://kinejonamolina.cl",
     telephone: SITE_CONFIG.phone,
     email: SITE_CONFIG.email,
     address: {

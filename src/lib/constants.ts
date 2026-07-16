@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
   location: "Rancagua, Región de O'Higgins, Chile",
   address: "Sector San Joaquín, Rancagua",
   phone: "+56984429171",
-  email: "contacto@jonathanmolinakinesiologo.cl",
+  email: "contacto@kinejonamolina.cl",
   whatsapp: "56984429171",
   youtube: "https://www.youtube.com/@jonathanmolinakinesiologo",
   instagram: "https://www.instagram.com/jonathanmolinakinesiologo",

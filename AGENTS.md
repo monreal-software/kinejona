@@ -7,7 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # KineJona — Guía del proyecto
 
 Landing page estática para **Jonathan Molina Núñez**, kinesiólogo deportivo en Rancagua, Chile.
-Producción: https://jonathanmolinakinesiologo.cl
+Producción: https://kinejonamolina.cl
 
 ## Stack
 

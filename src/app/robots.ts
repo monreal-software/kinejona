@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://jonathanmolinakinesiologo.cl/sitemap.xml",
+    sitemap: "https://kinejonamolina.cl/sitemap.xml",
   };
 }

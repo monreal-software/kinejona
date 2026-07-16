@@ -2,7 +2,7 @@
 
 Landing page para **Jonathan Molina Núñez**, kinesiólogo deportivo en Rancagua, Chile.
 
-🌐 **Producción:** https://jonathanmolinakinesiologo.cl
+🌐 **Producción:** https://kinejonamolina.cl
 
 ## Stack
 
