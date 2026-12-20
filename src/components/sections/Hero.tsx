@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -12,23 +12,14 @@ export default function Hero() {
       id="inicio"
       className="relative min-h-screen flex items-center overflow-hidden"
     >
-      {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-dark to-primary" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(6,182,212,0.15),_transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(34,197,94,0.1),_transparent_60%)]" />
-
-      {/* Decorative elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
 
-      {/* Geometric patterns */}
-      <div className="absolute top-1/4 right-1/4 w-2 h-2 bg-accent/40 rounded-full" />
-      <div className="absolute top-1/3 right-1/3 w-1.5 h-1.5 bg-secondary/30 rounded-full" />
-      <div className="absolute bottom-1/3 left-1/4 w-2.5 h-2.5 bg-accent/30 rounded-full" />
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 md:pt-32">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Text Content */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -37,7 +28,7 @@ export default function Hero() {
             >
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm text-white/90 mb-6">
                 <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-                Disponibilidad inmediata
+                Atención en box y a domicilio
               </span>
             </motion.div>
 
@@ -69,7 +60,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="mt-6 text-lg text-white/70 max-w-lg leading-relaxed"
             >
-              {SITE_CONFIG.tagline}
+              {SITE_CONFIG.tagline} Atención personalizada para lesiones deportivas, dolor musculoesquelético y rehabilitación postoperatoria.
             </motion.p>
 
             <motion.div
@@ -83,19 +74,24 @@ export default function Hero() {
                 size="lg"
                 onClick={() =>
                   window.open(
-                    `https://wa.me/${SITE_CONFIG.whatsapp}`,
+                    `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`,
                     "_blank",
                     "noopener,noreferrer"
                   )
                 }
               >
                 <Phone size={20} />
-                Agendar Hora
+                Agendar por WhatsApp
               </Button>
+              <a
+                href="#servicios"
+                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-xl border border-white/30 text-white hover:bg-white/10 transition-colors"
+              >
+                Ver servicios
+              </a>
             </motion.div>
           </div>
 
-          {/* Image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -107,7 +103,7 @@ export default function Hero() {
               <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl shadow-black/20 border border-white/10">
                 <Image
                   src="/imagenes/KineJona1.jpg"
-                  alt="Kinesiólogo realizando tratamiento de rehabilitación en su consulta"
+                  alt="Jonathan Molina, kinesiólogo deportivo en Rancagua, en sesión de kinesiología"
                   fill
                   priority
                   sizes="(max-width: 1024px) 0px, 600px"
@@ -120,7 +116,7 @@ export default function Hero() {
                       Atención personalizada 100%
                     </p>
                     <p className="text-white/70 text-sm">
-                      Sector San Joaquín, Rancagua
+                      Alto del Poqui 69, Rancagua
                     </p>
                   </div>
                 </div>
@@ -130,7 +126,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.a
         href="#como-puedo-ayudarte"
         initial={{ opacity: 0 }}

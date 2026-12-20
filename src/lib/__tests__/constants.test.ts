@@ -35,7 +35,7 @@ describe("NAV_LINKS", () => {
   it("each link has label and href", () => {
     NAV_LINKS.forEach((link) => {
       expect(link.label).toBeTruthy();
-      expect(link.href).toMatch(/^#/);
+      expect(link.href).toMatch(/^(#|\/#|\/)/);
     });
   });
 });

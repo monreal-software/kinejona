@@ -1,11 +1,11 @@
-import { ImageResponse } from "next/og";
+﻿import { ImageResponse } from "next/og";
 
-export const alt = "Jonathan Molina Núñez — Kinesiólogo en Rancagua";
+export const alt = "Jonathan Molina Núñez - Kinesiólogo Deportivo en Rancagua";
 export const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/jpeg";
+export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -24,7 +24,6 @@ export default function OpenGraphImage() {
           overflow: "hidden",
         }}
       >
-        {/* Decorative circles */}
         <div
           style={{
             position: "absolute",
@@ -47,35 +46,23 @@ export default function OpenGraphImage() {
             background: "rgba(34, 197, 94, 0.1)",
           }}
         />
-
-        {/* Logo */}
         <div
           style={{
+            width: "72px",
+            height: "72px",
+            borderRadius: "18px",
+            background: "linear-gradient(135deg, #06b6d4, #22c55e)",
             display: "flex",
             alignItems: "center",
-            gap: "16px",
-            marginBottom: "40px",
+            justifyContent: "center",
+            color: "white",
+            fontSize: "30px",
+            fontWeight: 700,
+            marginBottom: "36px",
           }}
         >
-          <div
-            style={{
-              width: "64px",
-              height: "64px",
-              borderRadius: "16px",
-              background: "linear-gradient(135deg, #06b6d4, #22c55e)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "white",
-              fontSize: "28px",
-              fontWeight: 700,
-            }}
-          >
-            JM
-          </div>
+          JM
         </div>
-
-        {/* Name */}
         <div
           style={{
             fontSize: "56px",
@@ -88,11 +75,9 @@ export default function OpenGraphImage() {
         >
           Jonathan Molina Núñez
         </div>
-
-        {/* Role */}
         <div
           style={{
-            fontSize: "28px",
+            fontSize: "30px",
             fontWeight: 500,
             color: "#06b6d4",
             textAlign: "center",
@@ -101,22 +86,18 @@ export default function OpenGraphImage() {
         >
           Kinesiólogo Deportivo en Rancagua
         </div>
-
-        {/* Tagline */}
         <div
           style={{
-            fontSize: "20px",
-            color: "rgba(255, 255, 255, 0.7)",
+            fontSize: "22px",
+            color: "rgba(255, 255, 255, 0.78)",
             textAlign: "center",
-            maxWidth: "800px",
+            maxWidth: "820px",
           }}
         >
-          Recupera tu movimiento. Recupera tu calidad de vida.
+          Atención en box y a domicilio · Rancagua y alrededores
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }

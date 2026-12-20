@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SITE_CONFIG } from "@/lib/constants";
+import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/constants";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -11,22 +11,22 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_CONFIG.name} — Kinesiólogo en Rancagua | Kinesiología Deportiva y Rehabilitación`,
-    template: `%s | ${SITE_CONFIG.shortName} — Kinesiólogo en Rancagua`,
+    default: `${SITE_CONFIG.shortName} | Kinesiólogo Deportivo en Rancagua`,
+    template: `%s | ${SITE_CONFIG.shortName} - Kinesiólogo en Rancagua`,
   },
   description: SITE_CONFIG.description,
   keywords: [
     "kinesiólogo en Rancagua",
+    "kinesiólogo deportivo Rancagua",
     "kinesiología Rancagua",
     "rehabilitación deportiva Rancagua",
+    "kinesiología a domicilio Rancagua",
+    "rehabilitación postoperatoria Rancagua",
     "dolor lumbar Rancagua",
+    "dolor cervical Rancagua",
     "lesiones deportivas Rancagua",
     "terapia manual Rancagua",
-    "kinesiólogo deportivo Rancagua",
-    "rehabilitación postquirúrgica Rancagua",
-    "dolor cervical Rancagua",
-    "ejercicio terapéutico Rancagua",
-    "kinesiólogo cerca de San Joaquín Rancagua",
+    "kinesiólogo Machalí",
     "kinesiología Región de O'Higgins",
   ],
   authors: [{ name: SITE_CONFIG.name }],
@@ -36,12 +36,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CL",
     url: "https://kinejonamolina.cl",
-    siteName: `${SITE_CONFIG.name} — Kinesiólogo en Rancagua`,
-    title: `${SITE_CONFIG.name} — Kinesiólogo en Rancagua`,
+    siteName: `${SITE_CONFIG.shortName} - Kinesiólogo en Rancagua`,
+    title: `${SITE_CONFIG.shortName} | Kinesiólogo Deportivo en Rancagua`,
     description: SITE_CONFIG.description,
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: `${SITE_CONFIG.name} - Kinesiólogo en Rancagua`,
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} — Kinesiólogo en Rancagua`,
+    title: `${SITE_CONFIG.shortName} | Kinesiólogo Deportivo en Rancagua`,
     description: SITE_CONFIG.description,
-    images: ["/og-image.jpg"],
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -75,26 +75,30 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const schema = {
+  const businessSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
-    name: SITE_CONFIG.name,
+    "@id": "https://kinejonamolina.cl/#business",
+    name: "Kinesiólogo Jonathan Molina",
     description: SITE_CONFIG.description,
     url: "https://kinejonamolina.cl",
     telephone: SITE_CONFIG.phone,
     email: SITE_CONFIG.email,
+    image: "https://kinejonamolina.cl/imagenes/KineJona1.jpg",
     address: {
       "@type": "PostalAddress",
-      streetAddress: SITE_CONFIG.address,
+      streetAddress: "Alto del Poqui 69",
       addressLocality: "Rancagua",
       addressRegion: "Región de O'Higgins",
+      postalCode: "2820000",
       addressCountry: "CL",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: -34.1701,
-      longitude: -70.7406,
+      latitude: SITE_CONFIG.geo.latitude,
+      longitude: SITE_CONFIG.geo.longitude,
     },
+    hasMap: SITE_CONFIG.googleMapsProfile,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
@@ -106,71 +110,52 @@ export default function RootLayout({
         "Saturday",
       ],
       opens: "09:00",
-      closes: "19:00",
+      closes: "21:00",
     },
-    medicalSpecialty: "Kinesiología",
+    medicalSpecialty: "Physiotherapy",
     availableService: [
-      {
-        "@type": "MedicalProcedure",
-        name: "Kinesiología Deportiva",
-        description: "Prevención y tratamiento de lesiones deportivas",
-      },
-      {
-        "@type": "MedicalProcedure",
-        name: "Terapia Manual",
-        description: "Técnicas avanzadas de movilización y masaje terapéutico",
-      },
-      {
-        "@type": "MedicalProcedure",
-        name: "Rehabilitación Postquirúrgica",
-        description: "Plan de recuperación integral tras cirugías",
-      },
-      {
-        "@type": "MedicalProcedure",
-        name: "Tratamiento de Dolor Lumbar",
-        description: "Tratamiento del dolor lumbar crónico y agudo",
-      },
-      {
-        "@type": "MedicalProcedure",
-        name: "Tratamiento de Dolor Cervical",
-        description: "Alivio del dolor cervical y tortícolis",
-      },
-      {
-        "@type": "MedicalProcedure",
-        name: "Ejercicio Terapéutico",
-        description: "Programas de ejercicios personalizados para recuperación",
-      },
+      { "@type": "MedicalTherapy", name: "Kinesiología Deportiva" },
+      { "@type": "MedicalTherapy", name: "Kinesiología Traumatológica" },
+      { "@type": "MedicalTherapy", name: "Terapia Manual" },
+      { "@type": "MedicalTherapy", name: "Rehabilitación Postquirúrgica" },
+      { "@type": "MedicalTherapy", name: "Tratamiento de Dolor Lumbar" },
+      { "@type": "MedicalTherapy", name: "Tratamiento de Dolor Cervical" },
+      { "@type": "MedicalTherapy", name: "Rehabilitación de Lesiones Deportivas" },
+      { "@type": "MedicalTherapy", name: "Ejercicio Terapéutico" },
+      { "@type": "MedicalTherapy", name: "Rehabilitación Funcional" },
     ],
-    sameAs: [
-      SITE_CONFIG.youtube,
-      SITE_CONFIG.instagram,
-    ],
-    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&h=750&fit=crop&crop=center",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      reviewCount: "48",
-      bestRating: "5",
-      worstRating: "1",
-    },
-    priceRange: "$$",
-    areaServed: {
+    sameAs: [SITE_CONFIG.youtube, SITE_CONFIG.instagram],
+    areaServed: SITE_CONFIG.serviceAreas.map((area) => ({
       "@type": "City",
-      name: "Rancagua",
-    },
+      name: area,
+    })),
+    priceRange: "$$",
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 
   return (
     <html lang="es" className={`${inter.variable} h-full antialiased`}>
       <head>
-        <link
-          rel="preconnect"
-          href="https://images.unsplash.com"
-        />
         <meta name="theme-color" content="#0f2b46" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-surface text-text">

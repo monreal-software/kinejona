@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { Play } from "lucide-react";
@@ -13,7 +13,7 @@ export default function Video() {
         <ScrollReveal>
           <SectionHeader
             title="Conoce mi trabajo"
-            subtitle="Mira cómo ayudo a mis pacientes a recuperar su movimiento y calidad de vida."
+            subtitle="Mira cómo acompaño a mis pacientes en su proceso de rehabilitación y recuperación del movimiento."
           />
         </ScrollReveal>
 
@@ -22,7 +22,7 @@ export default function Video() {
             <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl border border-muted-dark/50 bg-primary">
               <Image
                 src="/imagenes/KineJona3.jpg"
-                alt="Video de Jonathan Molina - Kinesiólogo Deportivo en Rancagua"
+                alt="Video de Jonathan Molina, kinesiólogo deportivo en Rancagua"
                 width={1280}
                 height={720}
                 sizes="(max-width: 768px) 100vw, 1280px"
@@ -30,23 +30,18 @@ export default function Video() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/20 to-transparent" />
 
-              {/* Play button */}
               <a
                 href={SITE_CONFIG.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute inset-0 flex items-center justify-center group"
-                aria-label="Ver video en YouTube"
+                aria-label="Ver canal en YouTube"
               >
                 <div className="w-20 h-20 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                  <Play
-                    size={32}
-                    className="text-accent ml-1 fill-accent"
-                  />
+                  <Play size={32} className="text-accent ml-1 fill-accent" />
                 </div>
               </a>
 
-              {/* Label */}
               <div className="absolute bottom-4 left-4 right-4 text-center">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm text-white">
                   <Play size={14} className="fill-white" />

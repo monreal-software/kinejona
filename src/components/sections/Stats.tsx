@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { STATS } from "@/lib/constants";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
@@ -18,19 +18,11 @@ export default function Stats() {
             <ScrollReveal key={stat.label} delay={index * 0.15}>
               {stat.suffix === "★" ? (
                 <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-accent">
-                    {"★★★★★"}
-                  </div>
-                  <div className="mt-2 text-sm md:text-base text-text-light font-medium">
-                    {stat.label}
-                  </div>
+                  <div className="text-4xl md:text-5xl font-bold text-accent">★★★★★</div>
+                  <div className="mt-2 text-sm md:text-base text-text-light font-medium">{stat.label}</div>
                 </div>
               ) : (
-                <AnimatedCounter
-                  value={stat.value}
-                  suffix={stat.suffix}
-                  label={stat.label}
-                />
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} label={stat.label} />
               )}
             </ScrollReveal>
           ))}
