@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Phone, ChevronDown } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
-import Button from "@/components/ui/Button";
 
 export default function Hero() {
   return (
@@ -69,20 +68,15 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="mt-8 flex flex-col sm:flex-row gap-4"
             >
-              <Button
-                variant="accent"
-                size="lg"
-                onClick={() =>
-                  window.open(
-                    `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`,
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }
+              <a
+                href={`https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-300 cursor-pointer px-8 py-4 text-lg bg-accent text-white hover:bg-accent-dark shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30"
               >
                 <Phone size={20} />
                 Agendar por WhatsApp
-              </Button>
+              </a>
               <a
                 href="#servicios"
                 className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-xl border border-white/30 text-white hover:bg-white/10 transition-colors"

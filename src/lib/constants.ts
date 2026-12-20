@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   email: "contacto@kinejonamolina.cl",
   whatsapp: "56984429171",
   whatsappMessage:
-    "Hola Jonathan, me gustaría agendar una evaluación de kinesiología.",
+    "Hola Jonathan, necesito realizar una consulta de Kinesiología. Me podrías ayudar?",
   youtube: "https://www.youtube.com/@jonathanmolinakinesiologo",
   instagram: "https://www.instagram.com/kine_jonathan_molina/",
   googleReviews:
