@@ -154,7 +154,7 @@ export default function RootLayout({
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-K9JMRJD3');`}</Script>
+})(window,document,'script','dataLayer','GTM-WNBRS3KK');`}</Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
@@ -167,7 +167,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <body className="min-h-full flex flex-col bg-surface text-text">
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-K9JMRJD3"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-WNBRS3KK"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
@@ -184,3 +184,4 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </html>
   );
 }
+
